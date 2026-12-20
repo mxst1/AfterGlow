@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>Afterglow</AssemblyName>
+    <RootNamespace>Afterglow</RootNamespace>
+    <DefaultItemExcludes>$(DefaultItemExcludes);dist\**</DefaultItemExcludes>
+    <Version>1.11.1</Version>
+    <StartupObject>Afterglow.Program</StartupObject>
+    <ApplicationIcon>Afterglow.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <PropertyGroup Condition="Exists('EdgeOverlay.cs')">
+    <DefineConstants>$(DefineConstants);EDGE_SUPPORT</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="Listen\**" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Afterglow.ico" />
+    <Resource Include="Assets\Nightfall.jpg" />
+  </ItemGroup>
+</Project>
